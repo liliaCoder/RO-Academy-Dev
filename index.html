@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RO Academy - Recherche Opérationnelle</title>
+    <link rel="stylesheet" href="style.css">
+   <meta name="theme-color" content="#1E3A8A">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="RO2.png">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+                <img src="RO2.png" alt="RO" style="width: 48px; height: 48px; border-radius: 12px; background: white; object-fit: contain; padding: 2px;">
+
+            <div>
+                <h1 id="app-title">Laboratoire de Recherche Opérationnelle</h1>
+                <small id="app-subtitle">Théorie des Graphes & Optimisation • Pratique & Python / C++</small>
+            </div>
+        </div>
+
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLanguage('fr', this)">FR</button>
+            <button class="lang-btn" onclick="setLanguage('ar', this)">عربي</button>
+            <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-title" id="menu-title">Programme & Algorithmes</div>
+            <button class="side-btn active" onclick="loadModule('matrix', this)" id="nav-matrix">1. Matrice d'Adjacence & Degrés</button>
+            <button class="side-btn" onclick="loadModule('hamilton', this)" id="nav-hamilton">2. Circuit Hamiltonien</button>
+            <button class="side-btn" onclick="loadModule('ford', this)" id="nav-ford">3. Plus Court Chemin (Ford)</button>
+            <button class="side-btn" onclick="loadModule('pert', this)" id="nav-pert">4. Ordonnancement (PERT)</button>
+            <button class="side-btn" onclick="loadModule('affectation', this)" id="nav-affectation">5. Problème d'Affectation</button>
+        </aside>
+
+        <main class="workspace">
+            <!-- زر وصندوق الدرس النظري -->
+            <div style="display:flex; justify-content:flex-end;">
+                <button class="btn" style="background:#1E3A8A;" onclick="toggleTheory()">📖 الدرس النظري / Cours</button>
+            </div>
+            <div class="card" id="theory-box" style="display:none; background:#FFFBEB; border:2px solid #F59E0B; line-height:1.7;"></div>
+
+            <!-- مساحة المسألة والبيان التفاعلي -->
+            <div class="card" id="problem-area"></div>
+
+            <!-- صندوق كود Python و C++ -->
+            <div class="card python-card">
+                <div class="python-header">
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="lang-btn code-tab-btn active" onclick="switchCodeLang('py', this)">🐍 Python</button>
+                        <button class="lang-btn code-tab-btn" onclick="switchCodeLang('cpp', this)">⚙️ C++</button>
+                    </div>
+                    <button class="copy-btn" onclick="copyPythonCode()" id="btn-copy">📋 Copier le code</button>
+                </div>
+                <pre><code id="python-code-box"></code></pre>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        💻 <span id="dev-label">Développé par</span> : <strong>Bouchmit</strong> | © 2026
+    </footer>
+
+    <script src="lang.js"></script>
+    <script src="python-codes.js"></script>
+    <script src="cours.js"></script>
+    <script src="graph-engines.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./offline.js');
+        }
+    </script>
+
+</body>
+</html>
